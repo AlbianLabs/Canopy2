@@ -1,0 +1,215 @@
+new: comp 1 1 24250 "moe_canopy2_seederScreen" 0 0 8800
+mvto 15050 48730
+
+pat: fixd 1 "moe_canopy2_seederScreen" 3 128 100 0 "moe_font_arialBold24"
+part 1
+ptxt "Canopy Ecology"
+
+pat: fixd 2 "moe_canopy2_seederScreen" 3 300 100 0 "moe_font_arialBold24"
+part 2
+ptxt "Auto Replenish?"
+
+
+*Images
+setv va00 3
+pat: dull va00 "moe_canopy2_seederScreen" 4 128 128 0
+setv va01 128
+addv va01 64
+addv va00 1
+pat: dull va00 "moe_canopy2_seederScreen" 5 128 va01 0
+addv va01 64
+addv va00 1
+pat: dull va00 "moe_canopy2_seederScreen" 6 128 va01 0
+addv va01 64
+addv va00 1
+pat: dull va00 "moe_canopy2_seederScreen" 8 128 va01 0
+addv va01 64
+addv va00 1
+pat: dull va00 "moe_canopy2_seederScreen" 10 128 va01 0
+addv va01 64
+addv va00 1
+pat: dull va00 "moe_canopy2_seederScreen" 7 128 va01 0
+addv va01 64
+addv va00 1
+pat: dull va00 "moe_canopy2_seederScreen" 9 128 va01 0
+addv va01 64
+addv va00 1
+
+*Row 2
+setv va02 300
+pat: dull va00 "moe_canopy2_seederScreen" 11 va02 128 0
+setv va01 128
+addv va01 64
+addv va00 1
+pat: dull va00 "moe_canopy2_seederScreen" 12 va02 va01 0
+addv va01 64
+addv va00 1
+pat: dull va00 "moe_canopy2_seederScreen" 13 va02 va01 0
+addv va01 64
+addv va00 1
+pat: dull va00 "moe_canopy2_seederScreen" 14 va02 va01 0
+addv va01 64
+addv va00 1
+pat: dull va00 "moe_canopy2_seederScreen" 15 va02 va01 0
+addv va01 64
+addv va00 1
+pat: dull va00 "moe_canopy2_seederScreen" 16 va02 va01 0
+addv va01 64
+addv va00 1
+pat: dull va00 "moe_canopy2_seederScreen" 17 va02 va01 0
+addv va01 64
+addv va00 1
+
+*Row 3
+setv va01 128
+setv va02 472
+pat: dull va00 "moe_canopy2_seederScreen" 18 va02 va01 0
+addv va01 64
+addv va00 1
+dbg: outv va00
+
+*CheckBoxes
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 200 152 0 [] 1009 0
+setv va01 152
+addv va01 64
+addv va00 1
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 200 va01 0 [] 1010 0
+addv va01 64
+addv va00 1
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 200 va01 0 [] 1011 0
+addv va01 64
+addv va00 1
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 200 va01 0 [] 1012 0
+addv va01 64
+addv va00 1
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 200 va01 0 [] 1013 0
+addv va01 64
+addv va00 1
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 200 va01 0 [] 1014 0
+addv va01 64
+addv va00 1
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 200 va01 0 [] 1015 0
+addv va00 1
+
+*CheckBoxes Row 2
+setv va02 372
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 va02 152 0 [] 1016 0
+setv va01 152
+addv va01 64
+addv va00 1
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 va02 va01 0 [] 1017 0
+addv va01 64
+addv va00 1
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 va02 va01 0 [] 1018 0
+addv va01 64
+addv va00 1
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 va02 va01 0 [] 1019 0
+addv va01 64
+addv va00 1
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 va02 va01 0 [] 1020 0
+addv va01 64
+addv va00 1
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 va02 va01 0 [] 1021 0
+addv va01 64
+addv va00 1
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 va02 va01 0 [] 1022 0
+
+*Row 3
+setv va01 152
+setv va02 536
+addv va00 1
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 va02 va01 0 [] 1023 0
+
+pat: butt va00 "moe_canopy2_seederScreen" 1 2 va02 va01 0 [] 1023 0
+
+*How many buttons did we make?
+setv ov01 va00
+
+*Foxglove
+scrp 1 1 24250 1009
+    mesg wrt+ ownr 1008 18 0 0
+endm
+
+*Daisy
+scrp 1 1 24250 1010
+    mesg wrt+ ownr 1008 19 0 0
+endm
+
+*Onion
+scrp 1 1 24250 1011
+    mesg wrt+ ownr 1008 20 0 0
+endm
+
+*Ferm
+scrp 1 1 24250 1012
+    mesg wrt+ ownr 1008 21 0 0
+endm
+
+*Grass
+scrp 1 1 24250 1013
+    mesg wrt+ ownr 1008 22 0 0
+endm
+
+*Shroom
+scrp 1 1 24250 1014
+    mesg wrt+ ownr 1008 23 0 0
+endm
+
+*Cactus
+scrp 1 1 24250 1015
+    mesg wrt+ ownr 1008 24 0 0
+endm
+
+*Paddle
+scrp 1 1 24250 1016
+    mesg wrt+ ownr 1008 25 0 0
+endm
+
+*Anachars
+scrp 1 1 24250 1017
+    mesg wrt+ ownr 1008 26 0 0
+endm
+
+*Auburn
+scrp 1 1 24250 1018
+    mesg wrt+ ownr 1008 27 0 0
+endm
+
+*Catfish
+scrp 1 1 24250 1019
+    mesg wrt+ ownr 1008 28 0 0
+endm
+
+*Sunfish
+scrp 1 1 24250 1020
+    mesg wrt+ ownr 1008 29 0 0
+endm
+
+*LeafBug
+scrp 1 1 24250 1021
+    mesg wrt+ ownr 1008 30 0 0
+endm
+
+*Butterfly
+scrp 1 1 24250 1022
+    mesg wrt+ ownr 1008 31 0 0
+endm
+
+*Bee
+scrp 1 1 24250 1023
+    mesg wrt+ ownr 1008 32 0 0
+endm
+
+scrp 1 1 24250 1008
+    part _p1_
+    doif pose eq 0
+        pose 1
+    else
+        pose 0
+    endi
+endm
+
+rscr
+enum 1 1 24250
+    kill targ
+next
