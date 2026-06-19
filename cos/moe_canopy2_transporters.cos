@@ -1,0 +1,186 @@
+* TEMPLATE_StaticLift.cos — static paired elevator pad (family 3, genus 1)
+* Derived from Elevines (21051) core teleport logic; stripped of comp parts, tinting,
+* duplication (scrp 1000), timer indicators (scrp 9), pickup, and physics.
+*
+* Replace TODO_* tokens before inject. Use an unused species for genus 1 (Lift).
+*
+* MANUAL PAIRING
+*   Every pad in one shaft must share the same ov00 (lift group id).
+*   Edit setv ov00 in constructor 10 before each inject, or after placement:
+*     targ last
+*     setv ov00 N
+*   Push (activate 1) sends the norn to the nearest paired pad ABOVE (lower posy).
+*   Pull (activate 2) sends the norn to the nearest paired pad BELOW (higher posy).
+*
+* PLACEMENT
+*   Inject once per floor at the landing tile. Pads are not movable — perm 100,
+*   no mouse pickup (attr 68 = clickable + collisions only).
+*
+* STIMS (Elevines convention — adjust if you prefer gadget matrix stims)
+*   traveled 94, wait 75, disappointment 0; urge 26 stops push/pull loop
+
+inst
+*Cave to surface
+new: simp 3 1 24200 "moe_C2toDS_tele" 1 9 2000
+mvsf 15900 49743
+sets ov00 "CANOPY_SHAFT_1"
+
+new: simp 3 1 24200 "moe_C2toDS_tele" 1 9 2000
+mvsf 15900 49170
+sets ov00 "CANOPY_SHAFT_1"
+
+*Canopy Forest Floor to first level
+new: simp 3 1 24200 "moe_C2toDS_tele" 1 9 2000
+mvsf 14700 49190
+sets ov00 "CANOPY_SHAFT_2"
+
+new: simp 3 1 24200 "moe_C2toDS_tele" 1 9 2000
+mvsf 14700 48805
+sets ov00 "CANOPY_SHAFT_2"
+
+*Canopy First level (desert) to second level
+new: simp 3 1 24200 "moe_C2toDS_tele" 1 9 2000
+mvsf 17210 48785
+sets ov00 "CANOPY_SHAFT_3"
+
+new: simp 3 1 24200 "moe_C2toDS_tele" 1 9 2000
+mvsf 17210 48470
+sets ov00 "CANOPY_SHAFT_3"
+
+*Canopy Second Level to Final Third Level
+new: simp 3 1 24200 "moe_C2toDS_tele" 1 9 2000
+mvsf 15970 48475
+sets ov00 "CANOPY_SHAFT_4"
+
+new: simp 3 1 24200 "moe_C2toDS_tele" 1 9 2000
+mvsf 15970 48115
+sets ov00 "CANOPY_SHAFT_4"
+
+
+scrp 3 1 24200 10
+    inst
+    attr 68
+* mouseclickable (4) + collisions (64) — NOT pickupable, NOT physics
+    bhvr 3
+* activate 1 (1) + activate 2 (2) — push up / pull down only
+    perm 100
+* ov00 (lift group) — set in install after placement, not here
+endm
+
+scrp 3 1 24200 1
+    inst
+* stash creature on self — FROM is lost after mesg wrt+ (TARG=OWNR, so use ov01 not mv01)
+    seta ov01 from
+* direction 1 = search upward (lower posy)
+    mesg wrt+ ownr 1001 1 0 0
+endm
+
+scrp 3 1 24200 2
+    inst
+    seta ov01 from
+* direction -1 = search downward (higher posy)
+    mesg wrt+ ownr 1001 -1 0 0
+endm
+
+scrp 3 1 24200 1001
+    inst
+    setv va03 _p1_
+    setv ov10 posy
+    seta va01 null
+    enum 3 1 24200
+        doif mv00 eq ov00
+            doif va03 eq 1
+* up: partner must be above this pad (lower y) — posy=TARG, mv10=OWNR (Elevines pattern)
+                doif posy lt mv10
+                    doif va01 eq null
+                        seta va01 targ
+                        setv va02 posy
+                    else
+                        doif posy gt va02
+                            seta va01 targ
+                            setv va02 posy
+                        endi
+                    endi
+                endi
+            else
+* down: partner must be below this pad (higher y)
+                doif posy gt mv10
+                    doif va01 eq null
+                        seta va01 targ
+                        setv va02 posy
+                    else
+                        doif posy lt va02
+                            seta va01 targ
+                            setv va02 posy
+                        endi
+                    endi
+                endi
+            endi
+        endi
+    next
+    doif va01 eq null
+        gsub fail_no_dest
+    else
+        gsub try_teleport
+    endi
+    subr fail_no_dest
+        doif mv01 ne null
+            seta va00 mv01
+            targ va00
+            doif fmly eq 4
+                urge writ targ 26 -2 -1 2
+                sndc "buzz"
+                stim writ va00 0 1
+            endi
+        endi
+        seta mv01 null
+        targ ownr
+    retn
+    subr try_teleport
+        targ va01
+        doif movs eq 0
+            doif mv01 ne null
+                seta va00 mv01
+                targ va00
+                doif fmly eq 4
+                    doif movs eq 0
+                        targ va01
+                        setv va09 posx
+                        setv va10 posb
+                        subv va10 1
+                        tick tick
+                        attr 214
+* block creatures briefly on destination pad during teleport
+                        targ va00
+                        doif tmvf va09 va10 eq 1
+                            mvft va09 va10
+                        else
+* posb-1 can miss walkable floor when pad has no physics / sprite padding — DS teleporter pattern
+                            mvsf va09 va10
+                        endi
+                        stim writ targ 94 1
+                        stim writ va00 75 1
+                        urge writ targ 26 -2 -1 2
+                        sndc "snap"
+* restore destination pad — Elevines used scrp 9 timer for this
+                        targ va01
+                        attr 68
+                    endi
+                endi
+            endi
+        else
+            sndc "buzz"
+        endi
+        seta mv01 null
+        targ ownr
+    retn
+endm
+
+rscr
+enum 3 1 24200
+    kill targ
+next
+scrx 3 1 24200 10
+scrx 3 1 24200 1
+scrx 3 1 24200 2
+scrx 3 1 24200 1001
