@@ -1,0 +1,99 @@
+* moe_canopy2_onion_vendor — Onion seed vendor (Canopy 2)
+* Classifier 2 23 24211, sprite "moe_canopy2_onion"
+* Dispenses: 2 3 24211 (onion seed) — change subr if you want food (2 11) instead
+*
+* TODO before shipping:
+*   - Vendor gallery frames + activate anim in script 1
+*   - Spawn count, arc/velocity, sndc/snde tags
+*   - Fixed world coords OR leave MOPX/MOPY inject
+*   - Add enum/scrx below to moe_canopy2_onions.cos rscr OR keep in this file
+inst
+new: simp 2 23 24211 "moe_canopy2_onionVendor" 10 0 1000
+doif tmvt 15630 48400 eq 1
+    mvto 15630 48400
+else
+    mvsf 15630 48400
+endi
+* mesg writ targ 0    * optional: fire activate 1 once on install (C2 carrot pattern)
+* --- Constructor -----------------------------------------------------------
+scrp 2 23 24211 10
+    inst
+    attr 199
+    bhvr 11
+    accg 4
+    aero 10
+    elas 10
+    fric 75
+    perm 60
+    emit 7 0.1
+* setv ov01 0    * TODO: stock / cooldown / dispense counter if needed
+
+    prt: inew 0 "contact sensor input" " " 12 108 0
+    prt: onew 1 "contact sensor output" " " 90 108
+endm
+* --- Activate 1 (push) — dispense -------------------------------------------
+scrp 2 23 24211 1
+    inst
+    doif crea from eq 1
+        stim writ from 90 1
+    endi
+
+    frat 2
+* TODO: vendor working anim
+    doif pose eq 0 or pose eq 9
+        anim [0 1 2 3 4 5 6 7 8 9 0]
+    endi
+*snde "TODO_VENDOR_SOUND"
+    setv ov02 posx
+    setv ov03 posb
+    subv ov02 20
+    subv ov03 40
+    gsub dispenseOnion
+* TODO: return-to-idle pose/anim
+
+    subr dispenseOnion
+        inst
+        setv va00 rand 0 60
+        doif va00 gt 30
+            setv va04 62
+        else
+            setv va04 60
+        endi
+        new: simp 2 11 24211 "moe_canopy2_onion" 2 va04 rand 2000 3000
+        mvsf mv02 mv03
+        velo rand -10 10 rand -1 -5
+        targ ownr
+    retn
+endm
+* --- Activate 2 (pull) — re-trigger push -----------------------------------
+scrp 2 23 24211 2
+    inst
+    doif crea from eq 1
+        stim writ from 90 1
+    endi
+    mesg writ ownr 0
+endm
+* --- Hit -------------------------------------------------------------------
+scrp 2 23 24211 3
+    inst
+    doif crea from eq 1
+        stim writ from 92 1
+    endi
+    snde "hit_"
+    velo rand -2 2 rand -10 -5
+endm
+* --- Collision -------------------------------------------------------------
+scrp 2 23 24211 6
+    inst
+    snde "drop"
+endm
+* --- Removal ---------------------------------------------------------------
+rscr
+enum 2 23 24211
+    kill targ
+next
+scrx 2 23 24211 10
+scrx 2 23 24211 1
+scrx 2 23 24211 2
+scrx 2 23 24211 3
+scrx 2 23 24211 6

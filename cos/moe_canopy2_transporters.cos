@@ -57,6 +57,22 @@ mvsf 15970 48115
 sets ov00 "CANOPY_SHAFT_4"
 
 
+*Cave to Surface (left of bridge)
+link grap 15680 49100 grap 15665 49610 100
+
+
+*Forest floor to first level (far left)
+link grap 14725 48750 grap 14680 49060 100
+
+
+*First level to second level (desert)
+link grap 17145 48700 grap 17160 48460 100
+
+
+*Second level to third, final top level
+link grap 15960 48070 grap 15955 48340 100
+
+
 scrp 3 1 24200 10
     inst
     attr 68
@@ -184,3 +200,18 @@ scrx 3 1 24200 10
 scrx 3 1 24200 1
 scrx 3 1 24200 2
 scrx 3 1 24200 1001
+
+*Cave to Surface (left of bridge)
+link grap 15680 49100 grap 15665 49610 0
+
+
+*Forest floor to first level (far left)
+link grap 14725 48750 grap 14680 49060 0
+
+
+*First level to second level (desert)
+link grap 17145 48700 grap 17160 48460 0
+
+
+*Second level to third, final top level
+link grap 15960 48070 grap 15955 48340 0
