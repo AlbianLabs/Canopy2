@@ -148,7 +148,7 @@ scrp 2 4 24211 10
 	accg 2
 	mira rand 0 1
 	setv va00 hght
-	subv va00 20
+	subv va00 15
 	core 0 va00 0 wdth
 	tick rand 1000 2000
 endm
@@ -264,7 +264,7 @@ scrp 2 11 24211 10
 	core 30 va00 10 va01
 	attr 195
 	tick rand 1000 2000
-	emit 8 0.02
+	emit 8 0.1
 endm
 
 scrp 2 11 24211 9

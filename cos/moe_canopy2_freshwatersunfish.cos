@@ -45,16 +45,18 @@
 inst
 
 * --- Test inject: single adult + vendor ---------------------------------------
+reps rand 5 10
 new: simp 2 15 24206 "moe_canopy2_freshwatersunfish" 88 0 rand 1000 3000
-mvsf 16975 49460
+mvsf rand 16975 17730 49620
 setv ov11 2
 base 44
 setv ov12 0
 anim [0 1 2 3 4 5 6 7 255]
+repe
 
-new: simp 2 24 24206 "moe_c2tods_goldf" 11 0 2000
-mvsf 16975 49460
-mesg writ targ 0
+*new: simp 2 24 24206 "" 11 0 2000
+*mvsf 16975 49460
+*mesg writ targ 0
 
 * --- Egg vendor (2 24 24206) ------------------------------------------------
 scrp 2 24 24206 10
